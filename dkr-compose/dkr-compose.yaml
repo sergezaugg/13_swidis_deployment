@@ -1,0 +1,28 @@
+name: swidis-stack
+volumes:
+  swidis_data:
+    name: swidis-data
+services:
+  swidis_preproc:
+    image: sergezaugg/swidis-preproc:0.5.8
+    container_name: swidis-preproc
+    restart: unless-stopped
+    environment:
+      INTERVAL: "36000"
+    volumes:
+      - swidis_data:/data
+  swidis_sid_explorer:
+    image: sergezaugg/infectious-disease-ch:1.0.3
+    container_name: swidis-sid-explorer
+    restart: unless-stopped
+    depends_on:
+      - swidis_preproc
+    environment:
+      DEPLOY_MODE: "data-service"
+    ports:
+      - "50216:8501"
+    volumes:
+      - swidis_data:/data:ro
+
+  
+    
