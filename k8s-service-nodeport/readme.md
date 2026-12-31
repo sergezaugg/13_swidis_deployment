@@ -14,19 +14,20 @@ kubectl get storageclass
 ```powershell
 # creates or update app-stack
 kubectl apply -f k8s-service-nodeport/k-swidis-service-nodeport.yaml
- 
-# scale up or down (will make running browser sessions inconsistent)
-kubectl scale deployment -l depl-mode=swidis-service --replicas=0
-kubectl scale deployment -l depl-mode=swidis-service --replicas=2
 
-# roll out new version (will make running browser sessions inconsistent)
+# scale up or down (can make running browser sessions inconsistent)
+kubectl scale deployment -l depl-mode=swidis-service,app=swidis-explorer --replicas=3 
+kubectl scale deployment -l depl-mode=swidis-service,app=swidis-explorer --replicas=1   
+
+# roll out new version (can make running browser sessions inconsistent)
 kubectl rollout restart deployment swidis-explorer
+
+# scale to zero (save computation)
+kubectl scale deployment -l depl-mode=swidis-service --replicas=0
 
 # Stop all application Pods
 kubectl delete -f k8s-service-nodeport/k-swidis-service-nodeport.yaml
-
 ```
-
 
 ### Check running app
 
@@ -41,7 +42,8 @@ http://localhost:30218
 kubectl get deployments -l depl-mode=swidis-service
 
 # Display Pods and status
-kubectl get pods -l depl-mode=swidis-service
+kubectl get pods -l app=swidis-explorer
+kubectl get pods -l app=swidis-preproc
 ```
 
 ### Inspect PVC 
