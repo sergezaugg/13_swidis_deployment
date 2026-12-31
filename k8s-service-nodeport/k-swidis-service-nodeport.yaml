@@ -39,7 +39,7 @@ spec:
           imagePullPolicy: IfNotPresent
           env:
             - name: INTERVAL
-              value: "1800"
+              value: "43200"
           volumeMounts:
             - name: swidis-data
               mountPath: /data

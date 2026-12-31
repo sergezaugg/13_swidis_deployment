@@ -44,6 +44,8 @@ kubectl get deployments -l depl-mode=swidis-service
 # Display Pods and status
 kubectl get pods -l app=swidis-explorer
 kubectl get pods -l app=swidis-preproc
+# ! template - u must adjust pod name 
+kubectl logs swidis-preproc-7f9775d9b5-7db62
 ```
 
 ### Inspect PVC 
