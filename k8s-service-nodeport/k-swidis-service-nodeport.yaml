@@ -76,7 +76,7 @@ spec:
     spec:
       containers:
         - name: swidis-explorer
-          image: sergezaugg/infectious-disease-ch:1.0.4
+          image: sergezaugg/infectious-disease-ch:1.0.5
           imagePullPolicy: IfNotPresent
           env:
             - name: DEPLOY_MODE
