@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: swidis-preproc
+  labels:
+    app: swidis
+    component: backend-preproc
+# ---   
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: swidis
+      component: backend-preproc
+  template:
+    metadata:
+      labels:
+        app: swidis
+        component: backend-preproc
+    # ---
+    spec:
+      containers:
+        - name: swidis-preproc
+          image: sergezaugg/swidis-preproc:0.5.8
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: INTERVAL
+              value: "43200"
+          volumeMounts:
+            - name: swidis-data
+              mountPath: /data
+      volumes:
+        - name: swidis-data
+          persistentVolumeClaim:
+            claimName: swidis-data

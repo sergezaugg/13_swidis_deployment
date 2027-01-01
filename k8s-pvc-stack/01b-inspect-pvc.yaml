@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: inspect-swidis-data
+spec:
+  containers:
+    - name: inspector
+      image: busybox:latest
+      command: ["sh", "-c", "sleep 36000"]
+      volumeMounts:
+        - name: swidis-data
+          mountPath: /data
+  volumes:
+    - name: swidis-data
+      persistentVolumeClaim:
+        claimName: swidis-data

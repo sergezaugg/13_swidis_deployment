@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: swidis-explorer
+  labels:
+    app: swidis
+    component: frontend-explorer
+# ---    
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+
+  selector:
+    matchLabels:
+      app: swidis
+      component: frontend-explorer
+  template:
+    metadata:
+      labels:
+        app: swidis
+        component: frontend-explorer
+    # ---
+    spec:
+      containers:
+        - name: swidis-explorer
+          image: sergezaugg/infectious-disease-ch:1.0.5
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: DEPLOY_MODE
+              value: "data-service"
+          ports:
+            - containerPort: 8501 # descriptive 
+          volumeMounts:
+            - name: swidis-data
+              mountPath: /data
+              readOnly: true
+      volumes:
+        - name: swidis-data
+          persistentVolumeClaim:
+            claimName: swidis-data
